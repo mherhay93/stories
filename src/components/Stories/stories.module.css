@@ -1,0 +1,31 @@
+.container {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: absolute;
+    background: rgba(57, 57, 57, 0.9);
+}
+
+.content {
+    height: 80%;
+    margin: 40px;
+    width: 400px;
+    position: relative;
+    background: #4e4e4e;
+    border-radius: 10px;
+}
+
+.video {
+    width: 100%;
+    height: 100%;
+}
+
+.close {
+    top: 0;
+    right: 0;
+    z-index: 2;
+    padding: 4px;
+    cursor: pointer;
+    position: absolute;
+}

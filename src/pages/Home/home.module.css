@@ -1,0 +1,10 @@
+.container {
+    gap: 16px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+}

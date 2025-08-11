@@ -1,0 +1,10 @@
+.container {
+    gap: 12px;
+    height: 86px;
+    width: 800px;
+    display: flex;
+    overflow-x: auto;
+    padding: 2px 8px;
+    align-items: center;
+    justify-content: flex-start;
+}
