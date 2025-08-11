@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react';
 import styles from './circle.module.css';
 
 interface ICircleProps {
-    isActive: boolean;
+    isActive?: boolean;
 }
 
 const Circle = ({ children, isActive }: ICircleProps & PropsWithChildren) => {
