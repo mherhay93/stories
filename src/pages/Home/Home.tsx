@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { StoriesContext } from '../../context/StoriesContext/StoriesContext.ts';
+import { useCheckImgLoaded } from '../../hooks/useCheckImgLoaded.ts';
 import { useFetchStories } from '../../hooks/useFetchStories.ts';
 import Skeleton from '../../components/Skeleton/Skeleton.tsx';
 import Stories from '../../components/Stories/Stories.tsx';
@@ -13,7 +14,8 @@ const Home = () => {
     
     const [selected, setSelected] = useState<number>(0);
     const [viewed, setViewed] = useState<number[]>([]);
-    const [loadedCount, setLoadedCount] = useState<number>(0);
+    
+    const allImagesLoaded = useCheckImgLoaded(stories)
     
     const handleSelect = (id: number) => {
         setSelected(id)
@@ -24,24 +26,20 @@ const Home = () => {
         setSelected(0);
     }
     
-    const handleImageLoad = () => {
-        setLoadedCount(prevCount => prevCount + 1)
-    }
-    
     useEffect(() => {
         getStories()
     }, [])
     
+    if (!stories || !allImagesLoaded) {
+        return <Skeleton/>;
+    }
+    
     return (
         <>
-            {!stories || loadedCount < stories?.length ? (
-                <Skeleton />
-            ) : null}
             {stories?.map((story) => (
                 <Circle isActive={!viewed.includes(story.id)} key={story.id}>
                     <img
                         alt={story.name_en}
-                        onLoad={handleImageLoad}
                         className={styles.image}
                         src={`${MEDIA_URL}/${story.main_photo}`}
                         onClick={() => handleSelect(story.id)}
