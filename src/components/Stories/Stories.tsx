@@ -1,11 +1,11 @@
 import {SwiperSlide, Swiper} from 'swiper/react';
+import type { Swiper as SwiperClass } from 'swiper/types';
+import type { Dispatch, SetStateAction } from 'react';
 import { MEDIA_URL } from '../../helpers/constants.ts';
 import closeIcon from '../../assets/icons/close-30.png'
 import type { IStory} from '../../types';
 import styles from './stories.module.css';
 import 'swiper/css';
-import type {Dispatch, SetStateAction} from "react";
-import type { Swiper as SwiperClass } from "swiper/types";
 
 interface IStoriesProps {
     stories: IStory[];
@@ -20,7 +20,7 @@ const Stories = ({ stories, closeStories, selectedId, setViewed }: IStoriesProps
         const currentIndex = swiper.activeIndex;
         const currentStoryId = stories[currentIndex].id;
         
-        setViewed(prevState => [...prevState.filter(prevId => prevId !== currentStoryId), currentStoryId])
+        setViewed(prevViewed => [...prevViewed.filter(prevId => prevId !== currentStoryId), currentStoryId])
     }
     
     return (

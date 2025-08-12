@@ -9,36 +9,43 @@ import styles from './home.module.css';
 
 const Home = () => {
     const getStories = useFetchStories()
-    const {stories: {stories}} = useContext(StoriesContext);
+    const { stories: { stories } } = useContext(StoriesContext)
+    
     const [selected, setSelected] = useState<number>(0);
     const [viewed, setViewed] = useState<number[]>([]);
+    const [loadedCount, setLoadedCount] = useState<number>(0);
     
     const handleSelect = (id: number) => {
         setSelected(id)
-        setViewed(prevState => [...prevState.filter(prevId => prevId !== id), id])
+        setViewed(prevViewed => [...prevViewed.filter(prevId => prevId !== id), id])
     }
     
     const handleClose = () => {
         setSelected(0);
     }
     
+    const handleImageLoad = () => {
+        setLoadedCount(prevCount => prevCount + 1)
+    }
+    
     useEffect(() => {
         getStories()
     }, [])
     
-    if (!stories) {
-        return <Skeleton/>
-    }
-    
     return (
         <>
-            {stories.map((story) => (
+            {!stories || loadedCount < stories?.length ? (
+                <Skeleton />
+            ) : null}
+            {stories?.map((story) => (
                 <Circle isActive={!viewed.includes(story.id)} key={story.id}>
                     <img
+                        alt={story.name_en}
+                        onLoad={handleImageLoad}
                         className={styles.image}
-                        onClick={() => handleSelect(story.id)}
                         src={`${MEDIA_URL}/${story.main_photo}`}
-                        alt={story.name_en}/>
+                        onClick={() => handleSelect(story.id)}
+                    />
                 </Circle>
             ))}
             {selected ? (
@@ -50,7 +57,7 @@ const Home = () => {
                 />
             ) : null}
         </>
-    )
-}
+    );
+};
 
 export default Home;
